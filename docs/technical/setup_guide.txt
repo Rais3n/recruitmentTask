@@ -1,0 +1,15 @@
+Setup Instructions
+
+1. System Requirements:
+   - Java 11+
+   - Minimum 4GB RAM
+   - Internet connection
+
+2. Installation Steps:
+   - Download the installer from our website.
+   - Run installer and follow prompts.
+   - Verify installation by running: java -jar platform.jar --version
+
+3. Configuration:
+   - Edit config.properties for environment variables.
+   - Set log level to INFO or DEBUG for troubleshooting.

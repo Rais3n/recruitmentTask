@@ -1,0 +1,92 @@
+API Usage Guide – Extended Version
+
+1. Authentication
+-----------------
+- To use the API, every HTTP request must include the header:
+  Authorization: Bearer <API_KEY>
+- <API_KEY> is the unique key assigned to your account.
+- Do not share your key publicly – treat it like a password.
+- If the key is lost or compromised, reset it immediately in your user panel.
+- Ensure all requests use HTTPS to keep data encrypted.
+
+Example in Python:
+import requests
+
+headers = {
+    "Authorization": "Bearer YOUR_API_KEY"
+}
+
+response = requests.get("https://api.example.com/v1/users", headers=headers)
+print(response.json())
+
+2. Endpoints
+------------
+
+2.1 GET /v1/users
+- Returns a list of all users associated with your account.
+- Optional parameters:
+  - limit – number of users to return (default 100)
+  - offset – for pagination
+- Response codes:
+  - 200 OK – request successful
+  - 401 Unauthorized – missing or invalid API key
+
+Example response:
+[
+  {"id": 1, "name": "John Smith", "email": "john@example.com"},
+  {"id": 2, "name": "Anna Johnson", "email": "anna@example.com"}
+]
+
+2.2 POST /v1/data
+- Used to submit data to the platform.
+- Request body should be in JSON format.
+- Response codes:
+  - 201 Created – data successfully saved
+  - 400 Bad Request – issue with submitted data
+
+Example in Python:
+data = {"user_id": 1, "score": 95}
+
+response = requests.post(
+    "https://api.example.com/v1/data",
+    headers=headers,
+    json=data
+)
+print(response.status_code, response.json())
+
+3. Rate Limits
+--------------
+- To avoid being blocked, follow API rate limits:
+  - Free plan: 1,000 requests per day
+  - Pro plan: 10,000 requests per day
+- Exceeding the limit returns 429 Too Many Requests.
+- It is recommended to implement retry logic with exponential backoff.
+
+4. Best Practices
+-----------------
+1. Check response codes
+   - Every API call may return different codes:
+     - 2xx – success
+     - 4xx – client-side error
+     - 5xx – server-side error
+
+2. Retry on 429 and 5xx
+   - For 429 Too Many Requests or 5xx errors, wait a few seconds and try again.
+
+3. Paginate large responses
+   - If an endpoint returns a large amount of data, use limit and offset parameters.
+
+4. Logging and monitoring
+   - Always log responses and errors.
+   - Helps with debugging and optimizing API usage.
+
+5. Data security
+   - Never send sensitive data unencrypted.
+   - Protect your API key from leaks.
+
+5. AI Agent Recommendations
+---------------------------
+- Endpoint context – indicate if the user is asking about fetching users or submitting data.
+- Response code handling – the agent should provide possible error causes and suggest retries or key checks.
+- Rate limit awareness – AI can inform users when they approach daily request limits.
+- Code examples – provide Python (or other language) snippets to help users implement solutions easily.

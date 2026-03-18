@@ -1,0 +1,11 @@
+HubSpot integration can fail if:
+1. API key is invalid.
+2. Webhook endpoint is not reachable.
+3. HubSpot account is not authorized.
+4. Network firewall blocks requests.
+
+Common fixes:
+- Check that your API key matches the one in HubSpot.
+- Verify that the webhook URL is accessible from our server.
+- Ensure the HubSpot account has the required permissions.
+- Make sure there is no firewall or VPN blocking communication.

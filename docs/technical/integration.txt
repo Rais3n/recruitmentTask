@@ -1,0 +1,14 @@
+Integration Guide for Our Platform
+
+1. API Keys:
+   - Obtain your API key from your dashboard.
+   - Keep your key secret.
+
+2. Connecting Third-Party Apps:
+   - Use the REST API endpoints to integrate apps.
+   - Example: POST /v1/connect with JSON body { "app_id": "...", "token": "..." }.
+
+3. Common Issues:
+   - 401 Unauthorized: Check API key.
+   - 400 Bad Request: Verify JSON format.
+   - Timeout errors: Check your network connectivity.
