@@ -99,11 +99,6 @@ public class TechnicalAgent {
                     topFragments.add(allFragments.get(indices.get(i)));
                 }
             }
-            System.out.println("Fragments used: " + topFragments.size());
-            System.out.println("Top scores:");
-            for (int i = 0; i < Math.min(3, indices.size()); i++) {
-                System.out.println(arr.getDouble(indices.get(i)));
-            }
 
         } catch (Exception e) {
             e.printStackTrace();

@@ -28,7 +28,8 @@ public class AgentRouter {
             parameters.put("candidate_labels",
                     new JSONArray()
                             .put("technical")
-                            .put("billing"));
+                            .put("billing topics")
+                            .put("OTHER"));
 
             payload.put("parameters", parameters);
 
@@ -52,8 +53,6 @@ public class AgentRouter {
 
             String responseBody = response.body().string();
 
-            // DEBUG
-            System.out.println("HF RESPONSE: " + responseBody);
 
             JSONArray jsonArray = new JSONArray(responseBody);
 

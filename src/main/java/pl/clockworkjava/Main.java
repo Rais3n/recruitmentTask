@@ -15,7 +15,7 @@ public class Main {
             String message = scanner.nextLine();
 
             String response = orchestrator.handleMessage(sessionId, message);
-            System.out.println("Agent: " + response);
+            System.out.println("Agent " + response);
         }
     }
 }

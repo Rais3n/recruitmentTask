@@ -32,8 +32,8 @@ public class ChatOrchestrator {
             response = "I’m sorry, I cannot assist with that request. Please contact our general support team";
         }
 
-        sessionHistory.add("Agent: " + response);
-
+        sessionHistory.add("Agent " + response);
+        response = "[" + agent + "]: " + response;
         return response;
     }
 }
